@@ -1,0 +1,46 @@
+{
+    "if": {
+        "prefix": "if",
+        "body": ["if ${1:kondisinya}:", "\t${2:kodenya}"]
+    },
+    "elif": {
+        "prefix": "elif",
+        "body": ["elif ${1:kondisinya}:", "\t${2:kodenya}"]
+    },
+    "else": {
+        "prefix": "else",
+        "body": ["else:", "\t${1:kodenya}"]
+    },
+    "fprint": {
+        "prefix": "fprint",
+        "body": ["print(f'$1')"]
+    },
+    "Multiline string": {
+        "prefix": "#",
+        "body": ["\"\"\"$0", "\"\"\""]
+    },
+    "One-line multiline string": {
+        "prefix": "##",
+        "body": "\"\"\"$0\"\"\""
+    },
+    "from ... import ...": {
+        "prefix": "fromim",
+        "body": "from ${1:pathlib} import ${2:Path}"
+    },
+    "while": {
+        "prefix": "while",
+        "body": ["while ${1:kondisinya}:", "\t${2:kodenya}"]
+    },
+    "for": {
+        "prefix": "for",
+        "body": ["for ${1:value} in ${2:iterable}:", "\t${3:kodenya}"]
+    },
+    "for w/ range": {
+        "prefix": "forr",
+        "body": ["for ${1:value} in range($2):", "\t${3:kodenya}"]
+    },
+    "Function": {
+        "prefix": "def",
+        "body": ["def ${1:namanya}($2):", "\t${3:kodenya}"]
+    }
+}
