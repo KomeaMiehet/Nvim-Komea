@@ -6,8 +6,8 @@ return {
   init = function()
     vim.schedule(function()
       local function set_snacks_colors()
-        vim.api.nvim_set_hl(0, "SnacksPickerDirectory", { fg = "#ffaa00", bold = true })
-        vim.api.nvim_set_hl(0, "Directory", { fg = "#ffaa00" })
+      vim.api.nvim_set_hl(0, "SnacksPickerDirectory", { fg = "#bfbfbf", bold = true })
+      vim.api.nvim_set_hl(0, "Directory", { fg = "#00bfa4" })
         vim.api.nvim_set_hl(0, "SnacksPickerTree", { fg = "#336598" })
       end
 
