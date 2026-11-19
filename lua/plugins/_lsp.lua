@@ -49,35 +49,28 @@ return {
       })
 
       local function format_python_buffer()
-        local filepath = vim.fn.expand("%:p")
+        local bufnr = vim.api.nvim_get_current_buf()
+        local filepath = vim.api.nvim_buf_get_name(bufnr)
         if filepath == "" then return end
 
-        local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
-        local top_imports = {}
-        local body_code = {}
-
-        for _, line in ipairs(lines) do
-          line = line:gsub("if%s+([%w_]+)%s+is%s+True%s*:", "if %1:")
-          line = line:gsub("if%s+([%w_]+)%s+is%s+False%s*:", "if not %1:")
-
-          if line:match("^%s*import%s+") or line:match("^%s*from%s+[%w_%.]+%s+import%s+") then
-            table.insert(top_imports, line)
-          else
-            table.insert(body_code, line)
-          end
-        end
-
-        local final_lines = {}
-        for i = 1, #top_imports do final_lines[#final_lines + 1] = top_imports[i] end
-        for i = 1, #body_code do final_lines[#final_lines + 1] = body_code[i] end
-
-        vim.api.nvim_buf_set_lines(0, 0, -1, false, final_lines)
+        -- Simpan file terlebih dahulu agar ruff membaca isi terbaru di disk
         vim.cmd("silent! noautocmd write")
 
-        vim.system({ "ruff", "check", "--select", "I,F,C4,E,SIM,B,S,UP,PL", "--ignore", "EXE002", "--target-version", "py314", "--fix", "--unsafe-fixes", filepath }, {}, function()
-          vim.system({ "ruff", "format", "--target-version", "py314", filepath }, {}, function()
+        vim.system({
+          "ruff", "check",
+          "--select", "I,F,C4,E,SIM,B,S,UP,PL",
+          "--ignore", "EXE002",
+          "--target-version", "py314",
+          "--fix", "--unsafe-fixes",
+          filepath,
+        }, {}, function()
+          vim.system({
+            "ruff", "format",
+            "--target-version", "py314",
+            filepath,
+          }, {}, function()
             vim.schedule(function()
-              if vim.api.nvim_buf_is_valid(0) then
+              if vim.api.nvim_buf_is_valid(bufnr) then
                 local view = vim.fn.winsaveview()
                 vim.cmd("silent! edit!")
                 vim.fn.winrestview(view)
