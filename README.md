@@ -35,7 +35,7 @@ Intip beberapa tampilan dan fitur di Nvim-Komea:
   </a>
 </details>
 
-> ⚠️ **Catatan Backup Pribadi:** Repo ini memang kubuat untuk nyimpen konfigurasi pribadi. Kalau kamu nge-clone dan nemu kendala atau error, **do it with your own risk** ya.
+> ⚠️ **Catatan Backup Pribadi:** Repo ini memang sengaja saya buat untuk nyimpen konfigurasi pribadi. Kalau kamu nge-clone dan nemu kendala atau error, **do it with your own risk** ya.
 
 ## 🤝 Atribusi & Apresiasi
 
